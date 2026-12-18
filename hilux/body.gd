@@ -1,6 +1,9 @@
 extends RefCounted
 ## Dimensions in metres. The truck faces +Z, with the tyre contact plane at Y=0.
-## Bake the panels together so the entire truck takes five mesh instances.
+## Keep the moving tailgate and wheels separate from the body.
+
+const SIZE := 1.12
+const HINGE := Vector3(0, 0.82, -2.603)
 
 const WHITE := Color("f7f7f2")
 const SHADE := Color("dedfdb")
@@ -42,6 +45,19 @@ func build() -> Node3D:
 	body.name = "Panels"
 	body.mesh = surface.commit()
 	root.add_child(body)
+
+	surface.clear()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	surface.set_material(paint)
+	var gate := MeshInstance3D.new()
+	gate.name = "Tailgate"
+	gate.position = HINGE * SIZE
+	_box(Vector3(0, 0.2, 0), Vector3(1.47, 0.4, 0.088), WHITE)
+	_box(Vector3(0, 0.32, -0.047), Vector3(0.266, 0.053, 0.019), BLACK)
+	_wordmark(0.16, -0.05, -1)
+	gate.mesh = surface.commit()
+	root.add_child(gate)
+
 	for s: int in [-1, 1]:
 		surface.clear()
 		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -51,7 +67,7 @@ func build() -> Node3D:
 		for front in [true, false]:
 			var wheel := MeshInstance3D.new()
 			wheel.name = "Wheel_" + ("F" if front else "R") + ("L" if s > 0 else "R")
-			wheel.position = Vector3(s * 0.82, 0.39, 1.67 if front else -1.42)
+			wheel.position = Vector3(s * 0.82, 0.39, 1.67 if front else -1.42) * SIZE
 			wheel.mesh = wheel_mesh
 			root.add_child(wheel)
 	return root
@@ -61,7 +77,7 @@ func _quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, tint: Color) -> void:
 	surface.set_uv(Vector2((PALETTE.find(tint) + 0.5) / PALETTE.size(), 0.5))
 	surface.set_normal((c - a).cross(b - a).normalized())
 	for v in [a, b, c, a, c, d]:
-		surface.add_vertex(v)
+		surface.add_vertex(v * SIZE)
 
 
 func _box(center: Vector3, size: Vector3, tint: Color) -> void:
@@ -184,11 +200,9 @@ func _front() -> void:
 
 
 func _tail() -> void:
-	_box(Vector3(0, 0.881, -2.603), Vector3(1.756, 0.592, 0.088), WHITE)
+	_box(Vector3(0, 0.70, -2.603), Vector3(1.756, 0.24, 0.088), WHITE)
 	_box(Vector3(0, 0.487, -2.569), Vector3(1.843, 0.163, 0.176), TRIM)
-	_box(Vector3(0, 1.113, -2.65), Vector3(0.266, 0.053, 0.019), BLACK)
 	_box(Vector3(0, 0.501, -2.655), Vector3(0.389, 0.106, 0.01), SHADE)
-	_wordmark(0.897, -2.653, -1)
 	for s: int in [-1, 1]:
 		_box(Vector3(s*0.822, 0.932, -2.589), Vector3(0.153, 0.401, 0.14), RED)
 		_box(Vector3(s*0.822, 0.946, -2.593), Vector3(0.158, 0.068, 0.142), LAMP)
