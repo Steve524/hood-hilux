@@ -1,6 +1,6 @@
 # Toyota Hilux GR Sport for HOOD
 
-![Super White II Hilux with black wheel arches and a double cab](hilux/preview.png)
+![Hilux suspension lift, front and rear hops, tailgate inventory and cargo throw](docs/hilux.gif)
 
 Visit the **car dealership** with **$7,200** and a clear delivery spot. Buy the Toyota Hilux GR Sport at the desk and pick it up out front. The mod adds no free spawn, traffic cars or alternate sellers.
 
@@ -9,6 +9,16 @@ Visit the **car dealership** with **$7,200** and a clear delivery spot. Buy the 
 - Gameplay mod for HOOD 0.14.38, mod API 1. All co-op players need the same version.
 
 HOOD counts the open bed as a van cargo bay. The Hilux can satisfy van checks in the story and carry heist bags, with less room than the $9,500 Van.
+
+## Hydraulics
+
+Drive at walking pace or stop on level ground. Hold **U** to raise the suspension and release it to lower the truck. Hold **J** to hop the front or **K** to hop the rear. Alternate them to dance. The controls cut out at 3 m/s (about 11 km/h).
+
+## Loading the truck
+
+Park, get out and aim at the tailgate. Press **E** to lower it. Click items to move them between your pockets and the 12-slot locker. Close the menu to leave the tailgate down.
+
+Throw or set loose items into the bed like a van. Stand a couple of steps behind the lowered tailgate and aim just above the bed floor. You can also load from above. Let items settle before driving. Press **E** at the tailgate to close it, or get in the driver's seat and it closes automatically.
 
 ## Install
 
