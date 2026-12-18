@@ -48,7 +48,7 @@ func _mod_init(hood, mod: Dictionary) -> void:
 	hood.vehicles.add_to_dealer({
 		"id": &"hilux", "scene": SCENE, "name": TITLE, "price": 7200,
 		"glyph": &"truck", "picture": hood.assets.texture("preview.png", mod.dir),
-		"blurb": "GR Sport in Super White II (040). Four seats and an open bed.",
+		"blurb": "GR Sport in Super White II (040). Open bed counts as a van for cargo.",
 	}, mod.id)
 
 
