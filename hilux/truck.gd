@@ -52,6 +52,8 @@ func apply_save_state(data: Variant) -> void:
 		inventory.from_save_array(data["hilux_locker"])
 	if data is Dictionary and data.get("hilux_stance") is Array and data["hilux_stance"].size() == 2:
 		net_stance = Vector2(data["hilux_stance"][0], data["hilux_stance"][1]).clampf(0.0, LIFT)
+		# The game loads cars level and asleep, which would leave one axle hanging.
+		rotation.x = -atan2(net_stance.x - net_stance.y, 3.09 * SIZE)
 
 
 func _exit_tree() -> void:
