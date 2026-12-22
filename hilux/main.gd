@@ -8,7 +8,9 @@ const TITLE := "Toyota Hilux"
 
 
 func _mod_init(hood, mod: Dictionary) -> void:
-	var controls := {&"hilux_lift": KEY_U, &"hilux_front": KEY_J, &"hilux_rear": KEY_K}
+	var controls := {&"hilux_lift": KEY_U, &"hilux_front": KEY_J, &"hilux_rear": KEY_K,
+		&"hilux_front_up": KEY_UP, &"hilux_front_down": KEY_DOWN,
+		&"hilux_rear_up": KEY_RIGHT, &"hilux_rear_down": KEY_LEFT}
 	for action in controls:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
@@ -27,6 +29,12 @@ func _mod_init(hood, mod: Dictionary) -> void:
 	for field in tuning:
 		truck.set(field, tuning[field])
 	truck.name = "Hilux"
+	# Our own copy: the van's is shared by every van.
+	var sync = truck.get_node("Sync")
+	sync.replication_config = sync.replication_config.duplicate()
+	sync.replication_config.add_property(^".:net_stance")
+	sync.replication_config.property_set_replication_mode(^".:net_stance",
+		SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
 	truck.display_name = TITLE
 	truck.paint_path = ""
 	truck.trunk_slots = 12

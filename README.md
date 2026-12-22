@@ -12,7 +12,7 @@ HOOD counts the open bed as a van cargo bay. The Hilux can satisfy van checks in
 
 ## Hydraulics
 
-Drive at walking pace or stop on level ground. Hold **U** to raise the suspension and release it to lower the truck. Hold **J** to hop the front or **K** to hop the rear. Alternate them to dance. The controls cut out at 3 m/s (about 11 km/h).
+Drive at walking pace or stop on level ground. Hold **Up** or **Down** to set the front height and **Right** or **Left** to raise or lower the rear. The truck keeps that height while you drive, when you park and in your save. Hold **U** to raise all of it and release to drop back. Hold **J** to hop the front or **K** to hop the rear. Alternate them to dance. The controls cut out at 3 m/s (about 11 km/h). The keys show in the driving list at the bottom right while they work.
 
 ## Loading the truck
 

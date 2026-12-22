@@ -1,12 +1,13 @@
 {
   "id": "hilux",
   "name": "Toyota Hilux | Super White II 040",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "Hilux Contributors",
   "description": "Buy a Super White II (040) Toyota Hilux GR Sport at the car dealership for $7,200. Four seats, 4WD, hydraulics and a 12-slot tailgate locker. Unofficial fan mod.",
   "entry": "main.gd",
   "kind": "gameplay",
   "mod_api": 1,
   "game_version": "0.14.38",
-  "tags": ["Vehicles"]
+  "tags": ["Vehicles"],
+  "workshop_id": 3858206132
 }
